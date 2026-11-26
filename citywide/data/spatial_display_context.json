@@ -1,0 +1,43 @@
+{
+  "deviationHalfRanges": {
+    "pm25": 14.2,
+    "pm10": 13.3,
+    "no2": 31.4,
+    "o3": 8.0,
+    "co": 219.9,
+    "traffic": 28.7,
+    "section": 54.7
+  },
+  "reference": "Median estimate over all surface road links in the selected hour, independent of current road filters.",
+  "sharedDeviationRange": "Symmetric fixed range from pooled98th percentile absolute deviation across97hours and both model versions; clipped tails keep exact values in road details and exports.",
+  "focusRange": "Full surface-network5th and95th percentiles of the selected hour/model; changes with hour, unsuitable for comparing colors between hours.",
+  "validationScope": "The revised PM model, RF92 and background date tests predict held-out dates without current-hour mobile inputs; revised selection also uses spatial holdouts inside training. The separate PM fusion option uses other-road observations from the selected hour, with query-cell and near-neighbor exclusion. Scores use direct mobile measurements, separately from government-reference adjustment.",
+  "dateContrastR2": {
+    "co": {
+      "baseline": 0.07664762620082011,
+      "extended": 0.08172077502197417
+    },
+    "no2": {
+      "baseline": 0.11693950420958299,
+      "extended": 0.12372648108533535
+    },
+    "o3": {
+      "baseline": 0.05313756773941636,
+      "extended": 0.052828277274815316
+    },
+    "pm10": {
+      "baseline": -0.05140031032699288,
+      "extended": -0.05892862262318421,
+      "fusion": 0.3524298380852217,
+      "background": 0.0822370392298482,
+      "revised": 0.0905898392089467
+    },
+    "pm25": {
+      "baseline": -0.14677377809037528,
+      "extended": -0.12994681263667296,
+      "fusion": 0.4500708060612536,
+      "background": 0.0741945738501965,
+      "revised": 0.1057265316610887
+    }
+  }
+}

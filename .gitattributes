@@ -1,0 +1,2 @@
+# Preserve the published static artifacts byte for byte on every platform.
+* -text

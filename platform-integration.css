@@ -1,0 +1,10 @@
+/* Fourth-page integration; preserve the original three-page layout. */
+.citywide-view{height:100dvh;min-height:600px;padding:0!important}
+.citywide-frame{display:block;width:100%;height:100%;min-height:600px;border:0;background:#0a141b}
+body.citywide-active .workspace{padding:0;overflow:hidden}
+body.citywide-active .topbar{display:none}
+.platform-data-note{color:#c3d6d2;font-size:11px;line-height:1.6;margin:0 8px;padding:12px 3px;border-top:1px solid #a8c8c72b}
+body.citywide-active .platform-data-note{display:none}
+.snapshot-time{font-size:12px;color:#b5c8cb;line-height:1.6}
+@media(max-width:760px){.citywide-view,.citywide-frame{min-height:700px;height:100dvh}.platform-data-note{font-size:10px}.sidebar-collapsed .platform-data-note{display:none}}
+@media(max-width:760px){.sidebar-toggle,.sidebar-collapsed .sidebar-toggle,.map-active.sidebar-collapsed .sidebar-toggle{top:10px;left:10px;width:38px;height:38px;z-index:40;border:1px solid #a5e0cf55;border-radius:7px;background:#173039;color:#dff5eb;box-shadow:0 3px 14px #0004}.sidebar-toggle span{display:none}.sidebar-toggle::after{content:'×';font-size:25px}.sidebar-collapsed .sidebar-toggle::after{content:'☰';font-size:19px}.sidebar:not(.sidebar-collapsed .sidebar){padding-top:64px}}

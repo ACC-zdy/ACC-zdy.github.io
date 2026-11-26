@@ -1,3 +1,189 @@
-<p> Hello World.</p> 
-<p> 大家好，我是栖云，这里是我计划中的个人网站“云朵花园”。</p>
-<p> 知乎、bilibili、小红书同名“栖云”，会各自发些不同的内容，主要自娱自乐啦~ </p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobile Air Sensing Platform</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="./assets/air-sensing-v2.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&amp;display=swap" />
+    <link href="./assets/vendor/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./glass-theme.css" />
+    <link rel="stylesheet" href="./platform-integration.css" />
+  </head>
+  <body class="map-active">
+    <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="main-sidebar" aria-label="Collapse sidebar"><span aria-hidden="true"></span></button>
+    <aside class="sidebar" id="main-sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="./assets/air-sensing-v2.png" width="42" height="42" alt="" />
+        <strong>Mobile Air Sensing Platform</strong>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="map" aria-current="page">Road Map</button>
+        <button class="nav-item" data-view="sensors">Sensor Fleet</button>
+        <button class="nav-item" data-view="dashboard">District Dashboard</button>
+        <button class="nav-item" data-view="citywide">Citywide estimates</button>
+      </nav>
+      <p class="platform-data-note">Original platform snapshot<br>Includes demonstration records. Project results are in Citywide estimates.</p>
+      <div class="sidebar-footer"><span id="source-count">Loading data</span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Road Map</h1>
+          <p id="view-subtitle">Road-level air quality and trajectory overview</p>
+        </div>
+        <div class="metric-strip">
+          <div><span id="total-rows">-</span><small>Total Records</small></div>
+          <div><span id="located-rows">-</span><small>Located Records</small></div>
+        </div>
+      </header>
+
+      <section class="view active" id="map-view" aria-labelledby="view-title">
+        <div class="map-layout website-theme">
+          <div class="map-shell">
+            <div class="map-control-panel">
+              <label class="metric-select-label">
+                <span>Air Metric</span>
+                <select id="map-metric">
+                  <option value="pm1p0">PM1 Concentration</option>
+                  <option value="pm2p5" selected>PM2.5 Concentration</option>
+                  <option value="pm4p0">PM4 Concentration</option>
+                  <option value="pm10p0">PM10 Concentration</option>
+                  <option value="spec_co_ppb">Carbon Monoxide (CO)</option>
+                  <option value="spec_no2_ppb">Nitrogen Dioxide (NO2)</option>
+                  <option value="spec_o3_ppb">Ozone (O3)</option>
+                  <option value="co2">Carbon Dioxide (CO2)</option>
+                  <option value="voc_index">Volatile Organic Compounds Index</option>
+                  <option value="nox_index">Nitrogen Oxides Index</option>
+                  <option value="sen66_temperature">Temperature</option>
+                  <option value="sen66_humidity">Relative Humidity</option>
+                </select>
+              </label>
+              <label>Start Date <input id="map-start-date" type="date" /></label>
+              <label>End Date <input id="map-end-date" type="date" /></label>
+              <label id="road-level-field">Road type
+                <select id="road-level-filter">
+                  <option value="all">All Roads</option>
+                  <option value="strategic">Strategic routes (1–10)</option>
+                  <option value="other">Other official roads</option>
+                </select>
+              </label>
+              <label><span id="quality-filter-label">Pollution Level</span>
+                <select id="quality-filter">
+                  <option value="all">All Levels</option>
+                  <option value="good">Good</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="unhealthy-sensitive">Sensitive</option>
+                  <option value="unhealthy">Unhealthy (reference)</option><option value="very-unhealthy">Very unhealthy (reference)</option><option value="hazardous">Hazardous (reference)</option><option value="numeric">Numeric / unclassified</option>
+                </select>
+              </label>
+              <label class="toggle-label"><input id="grid-toggle" type="checkbox" /> Pollution Grid</label>
+              <small id="grid-detail" class="control-note" role="status"></small>
+            </div>
+
+            <button id="map-settings-button" class="map-settings-button" type="button" aria-haspopup="dialog" aria-controls="map-settings" aria-label="Map settings" title="Map settings">⚙</button>
+            <dialog id="map-settings" class="map-settings">
+              <form method="dialog" class="settings-heading"><h2>Map settings</h2><button aria-label="Close settings">×</button></form>
+              <section><h3>Road matching</h3>
+              <label>Matching method <select id="matching-mode"><option value="nearest" selected>Official roads · nearest projection (40 m)</option><option value="raw">Raw GPS segments</option></select></label>
+              <label class="toggle-label official-roads-option"><input id="official-roads-toggle" type="checkbox" checked /><span>Show official Hong Kong road network</span></label>
+              <p>Source: <a href="https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2" target="_blank" rel="noopener">Hong Kong Transport Department · Road Network (2nd Generation)</a>, snapshot dated 31 Oct 2026.</p>
+              <p>Local nearest-road preview. Ambiguous matches near parallel roads, bridges and tunnels need review. Road types use the official numbered strategic routes; other roads are grouped together.</p>
+              <button class="map-match-action" id="map-match-button" type="button">Refresh local road matching</button>
+              <span id="map-match-status" class="control-note">Loading official road matching…</span>
+              </section>
+              <section><h3>Pollution grid</h3>
+              <label class="range-label">Grid Opacity <span id="grid-opacity-value">30%</span>
+                <input id="grid-opacity" type="range" min="0" max="80" value="30" />
+              </label>
+              </section>
+            </dialog>
+            <div class="map-search">
+              <input id="map-search-input" type="search" maxlength="100" aria-label="Search Hong Kong places" placeholder="Search Hong Kong places" />
+              <button class="search-action" id="map-search-button" type="button">Search</button>
+            </div>
+            <div id="search-message" class="search-message" aria-live="polite" hidden></div>
+
+            <div id="mapbox-map" aria-label="Road-level air quality map"></div>
+            <div id="road-area-overlay" hidden aria-hidden="true"><div id="road-area-box" hidden></div></div>
+            <div id="map-lens-target" hidden aria-hidden="true"></div>
+            <div id="map-lens" hidden aria-hidden="true"><div id="map-lens-map"></div></div>
+            <div id="map-lens-status" class="map-lens-status" role="status" hidden></div>
+            <div id="map-status" class="map-status">Loading map</div>
+
+            <div class="time-tabs" aria-label="Time granularity">
+              <button class="active" type="button" data-granularity="hour">Hour</button>
+              <button type="button" data-granularity="day">Day</button>
+              <button type="button" data-granularity="month">Month</button>
+            </div>
+            <div class="map-trend-card"><div class="map-trend-heading"><span id="trend-scope" class="trend-scope" aria-live="polite">Overall mean</span><button id="road-area-clear" type="button" hidden>Clear</button></div><canvas id="map-trend-chart" width="760" height="170"></canvas></div>
+            <div class="map-reading-stack">
+              <div class="map-average-card">
+                <div class="map-average-caption">
+                  <h2>Average Value</h2>
+                  <span id="avg-gauge-label">avg. in ug/m3</span>
+                </div>
+                <strong id="avg-gauge-value">-</strong>
+                <small id="avg-gauge-metric">PM2.5</small>
+              </div>
+              <div class="map-legend" id="map-legend"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="sensors-view" aria-labelledby="view-title">
+        <div class="toolbar device-tools">
+          <label>Device status
+            <select id="sensor-filter">
+              <option value="all">All</option>
+              <option value="online">Online</option>
+              <option value="warning">Warning</option>
+              <option value="offline">Offline</option><option value="unknown">No status record</option>
+            </select>
+          </label>
+          <label>Start date <input type="date" id="sensor-start-date" /></label><label>End date <input type="date" id="sensor-end-date" /></label>
+          <button type="button" id="sensor-refresh">Refresh view</button><span id="device-sync-note" role="status" aria-live="polite"></span>
+        </div>
+        <div id="device-summary" class="device-summary"></div>
+        <div class="device-table-wrap"><table class="device-table"><thead><tr><th>Device</th><th>Status snapshot</th><th>Recorded heartbeat</th><th>Battery</th><th>Records</th><th>Files</th><th>Latest sample</th><th>Details</th></tr></thead><tbody id="device-table"></tbody></table></div>
+        <h2 id="device-detail-title" class="device-detail-title">Device metrics</h2>
+        <div class="sensor-grid" id="sensor-grid"></div>
+      </section>
+
+      <section class="view" id="dashboard-view" aria-labelledby="view-title">
+        <div class="toolbar district-filters">
+          <label>Start hour <input id="dashboard-start-date" type="datetime-local" step="3600" /></label><label>End hour (inclusive) <input id="dashboard-end-date" type="datetime-local" step="3600" /></label>
+          <label>District <select id="dashboard-district"><option value="all">All Hong Kong</option></select></label>
+          <label>Focus metric <select id="dashboard-metric"></select></label>
+          <label>Time interval <select id="dashboard-granularity"><option value="hour" selected>Hourly</option><option value="day">Daily</option><option value="month">Monthly</option></select></label>
+          <button id="dashboard-reset" type="button">Reset district</button>
+        </div>
+        <p id="district-status" role="status" aria-live="polite"></p>
+        <div id="district-kpis" class="district-kpis"></div>
+        <div class="district-chart-grid">
+          <section class="district-panel"><div class="district-panel-heading"><div><span class="eyebrow">SPATIAL OVERVIEW</span><h2>Hong Kong, by district</h2></div><span id="district-map-unit"></span></div><div class="district-map-shell"><div id="district-map" aria-label="Hong Kong district statistics map"></div><button id="district-map-overview" type="button" title="Show all Hong Kong districts">Hong Kong overview</button><span id="district-map-message" role="status" aria-live="polite"></span></div><div id="district-color-key" class="district-color-key"></div><p class="chart-caption">Click a district to explore. Grey means no valid metric data. Colours show relative values, not health risk.</p></section>
+          <section class="district-panel"><div class="district-panel-heading"><div><span class="eyebrow">DISTRICT COMPARISON</span><h2 id="district-ranking-title">Mean concentration</h2></div></div><div id="district-ranking"></div></section>
+          <section class="district-panel district-wide"><div class="district-panel-heading"><div><span class="eyebrow">OVER TIME</span><h2 id="district-trend-title">Daily mean</h2></div><span id="district-scope"></span></div><div id="district-trend"></div><p class="chart-caption">Each point is a sample mean for its time bucket. Missing buckets are gaps, not zeros.</p></section>
+        </div>
+        <div class="district-section-title"><div><h2>All Monitored Indicators</h2></div><span>Hover over bars for time and value</span></div>
+        <div id="district-metric-cards" class="district-metric-cards"></div>
+        <div class="district-section-title"><div><h2 id="district-matrix-heading">Cross-District Matrix</h2></div></div>
+        <section class="district-panel district-matrix-panel" aria-labelledby="district-matrix-heading"><div id="district-matrix" class="district-matrix"></div></section>
+        <p class="district-source">Boundary source: <a href="https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries" target="_blank" rel="noopener">Hong Kong Home Affairs Department</a>.</p>
+      </section>
+    <section class="view citywide-view" id="citywide-view" aria-label="Citywide road estimates"><iframe class="citywide-frame" id="citywide-frame" title="Citywide estimates — Jan–Apr 2026" loading="lazy"></iframe></section>
+    </main>
+
+    <script src="./assets/vendor/maplibre-gl.js"></script>
+    <script src="./platform-snapshot-adapter.js"></script>
+    <script src="./district-dashboard.js"></script>
+    <script src="./map-lens.js"></script>
+    <script src="./app.js"></script>
+    <script src="./glass-reflection.js"></script>
+    <script src="./platform-snapshot-labels.js"></script>
+  </body>
+</html>

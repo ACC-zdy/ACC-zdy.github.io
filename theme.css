@@ -1,0 +1,408 @@
+/* Shared visual theme for Road Map, Sensor Fleet and District Dashboard. */
+:root {
+  --ink: #192c4b;
+  --muted: #4f6380;
+  --line: #dbe6f5;
+  --panel: #fff;
+  --page: #f5f8ff;
+  --teal: #175bd6;
+  --accent: #175bd6;
+  --accent-hover: #134bb0;
+  --accent-soft: #eaf2ff;
+  --surface-soft: #f7faff;
+  --nav-surface: #142b50;
+  --radius: 12px;
+  --shadow: 0 4px 18px rgba(23, 49, 91, .045);
+  --float-shadow: 0 6px 24px rgba(23, 49, 91, .10);
+}
+body { font-size: 14px; -webkit-font-smoothing: antialiased; }
+button, input, select { font-family: inherit; }
+button { transition: background-color .15s, border-color .15s, box-shadow .15s; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+input, select { color: var(--ink); accent-color: var(--accent); }
+input::placeholder { color: #657998; }
+input[type="date"], input[type="datetime-local"], input[type="search"], select {
+  min-height: 36px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px;
+  background: var(--surface-soft); box-shadow: none; font-size: 12px;
+}
+input[type="date"]:hover, input[type="datetime-local"]:hover, input[type="search"]:hover, select:hover { border-color: #9bbbf2; }
+.sidebar { background: var(--nav-surface); padding: 26px 16px 20px; gap: 30px; border-right: 1px solid #ffffff0d; }
+.brand { gap: 10px; padding: 0 5px; }
+.brand-mark { flex-shrink:0; background: #b8d5ff; color: #173e82; border-radius: 10px; font-size: 14px; letter-spacing: -.5px; }
+.brand strong { font-size: 14px; font-weight: 650; letter-spacing: -.2px; }
+.brand div>span { font-size: 10px; color: #b5c9e9; margin-top: 6px; }
+.nav { gap: 8px; }
+.nav-item { min-height: 46px; padding: 0 12px; color: #c3d5ef; font-size: 12px; border: 1px solid transparent; border-radius: 8px; }
+.nav-item:hover { background: #ffffff08; color: #f5f9ff; }
+.nav-item.active { background: #73aaff25; color: #f1f6ff; border-color: #7da9f040; }
+.nav-item span { color: #93bcff; font-size: 18px; }
+.sidebar-footer { color: #abc1e3; font-size: 11px; border-color: #ffffff12; }
+.workspace { padding: 20px 26px 28px; }
+.topbar { min-height: 88px; margin-bottom: 8px; }
+h1 { color: var(--ink); font-size: 25px; font-weight: 650; letter-spacing: -.65px; }
+#view-subtitle { font-size: 12px; color: var(--muted); margin-top: 7px; line-height: 1.6; }
+.metric-strip { grid-template-columns: repeat(2,minmax(118px,1fr)); }
+.metric-strip div { border-radius: 10px; padding: 10px 14px; box-shadow: none; }
+.metric-strip span { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.metric-strip small { font-size: 10px; color: var(--muted); }
+.toolbar, .sensor-card, .device-summary>div, .device-table-wrap, .district-panel, .district-kpis article, .district-metric-card {
+  border-color: var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow);
+}
+.toolbar { padding: 16px 18px; }
+.toolbar label { display: grid; gap: 7px; font-size: 11px; font-weight: 500; color: var(--muted); }
+.toolbar button, .device-table button, .map-match-action {
+  border: 1px solid #bacff2; border-radius: 7px; background: #fff; color: var(--accent);
+  padding: 8px 12px; min-height: 36px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.toolbar button:hover, .device-table button:hover, .map-match-action:hover { background: var(--accent-soft); border-color: #8fb4ef; }
+.toolbar button:active, .device-table button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.district-kpis strong, .device-summary strong { font-size: 30px; font-weight: 600; color: var(--ink); letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+.device-summary div { padding: 18px; gap: 8px; }
+.device-summary span { font-size: 11px; color: var(--muted); }
+.device-tools { margin-top: 0; gap: 14px; }
+#device-sync-note { font-size: 11px; color: var(--muted); padding-bottom: 8px; }
+.device-table thead th { background: var(--surface-soft); color: #4f6380; font-size: 10px; font-weight: 600; letter-spacing: .4px; border-bottom: 1px solid var(--line); }
+.device-table td { font-size: 12px; border-bottom: 1px solid #e9effa; padding: 16px 12px; }
+.device-table td>strong { font-size: 12px; font-weight: 600; }
+.device-table small { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.device-table tr:last-child td { border-bottom: 0; }
+.device-selected { background: #eef5ff; }
+.device-detail-title, .district-section-title h2 { font-size: 20px; font-weight: 600; color: var(--ink); letter-spacing: -.4px; }
+.device-help { font-size: 11px; line-height: 1.7; }
+.sensor-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.sensor-card { padding: 18px; min-width: 0; }
+.sensor-head { align-items: center; gap: 8px; }
+.sensor-head h2 { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sensor-head>span { font-size: 10px; color: var(--muted); }
+.sensor-value { font-size: 29px; font-weight: 600; color: var(--ink); letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
+.sensor-value small { font-size: 11px; letter-spacing: 0; }
+.sensor-meta { font-size: 11px; line-height: 1.6; gap: 5px; }
+.status-pill { font-size: 10px; height: auto; padding: 5px 9px; font-weight: 500; display: inline-block; }
+.status-pill.online { color: #176d51; background: #e0f2e9; }
+.status-pill.warning { color: #866213; background: #fff3d8; }
+.status-pill.offline { color: #9b4744; background: #fbe9e7; }
+.status-pill.unknown { color: #536681; background: #edf2fa; }
+/* Map overlays use the same controls and surfaces as the analytics pages. */
+.map-control-panel, .map-search, .map-trend-card, .map-average-card, .map-legend, .search-message {
+  background: rgba(255,255,255,.97); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--float-shadow);
+}
+.map-control-panel { padding: 14px; gap: 10px; }
+.map-control-panel label { color: var(--muted); font-size: 11px; font-weight: 500; gap: 6px; }
+.map-control-panel select, .map-control-panel input[type="date"], .map-search input {
+  border: 1px solid var(--line); border-radius: 7px; box-shadow: none; color: var(--ink); background: var(--surface-soft); font-size: 12px;
+}
+.map-control-panel input[type="range"], .map-settings input { accent-color: var(--accent); }
+.map-control-panel .toggle-label { font-size: 12px; color: var(--ink); }
+.map-search { padding: 8px; gap: 8px; }
+.search-action { min-height: 36px; height: auto; border: 1px solid var(--accent); border-radius: 7px; background: var(--accent); color: white; font-size: 12px; font-weight: 600; }
+.search-action:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.map-settings-button { border-radius: 10px; color: var(--accent); background: #fff; border-color: var(--line); box-shadow: var(--float-shadow); font-size: 23px; }
+.map-settings-button:hover { background: var(--accent-soft); }
+.map-settings { font-size: 13px; border-color: var(--line); color: var(--ink); box-shadow: 0 24px 80px #18325e30; }
+.settings-heading h2 { font-size: 20px; letter-spacing: -.4px; font-weight: 600; }
+.settings-heading button { color: var(--muted); }
+.map-settings section { border-color: var(--line); }
+.map-settings .map-match-action { height: auto; }
+.map-settings p { font-size: 12px; color: var(--muted); }
+.map-trend-card { padding: 12px 14px; }
+.trend-scope { color: var(--muted); font-size: 10px; }
+.time-tabs { gap: 4px; padding: 4px; background: #ffffffed; border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+.time-tabs button { height: 28px; padding: 0 12px; font-size: 11px; border: 0; color: var(--muted); border-radius: 5px; }
+.time-tabs button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border: 0; }
+.map-average-card { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; padding: 16px 18px; }
+.map-average-card h2 { font-size: 11px; font-weight: 500; color: var(--muted); }
+.map-average-card .gauge { display: none; }
+.map-average-card strong { font-size: 36px; font-weight: 600; letter-spacing: -1px; text-shadow: none; color: var(--ink); }
+.map-average-card>span { color: var(--muted); font-size: 11px; }
+.map-average-card small { min-width: 0; padding: 4px 8px; background: var(--accent-soft); color: var(--accent); border-radius: 5px; font-size: 10px; font-weight: 600; }
+.map-legend { font-size: 10px; gap: 8px; padding: 12px; }
+.map-status { color: var(--muted); background: #ffffffed; border-color: var(--line); font-size: 11px; }
+.segment-popup .maplibregl-popup-content { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--float-shadow); color: var(--ink); }
+.place-result { color: var(--ink); border-color: var(--line); border-radius: 5px; }
+.place-result:hover { background: var(--accent-soft); }
+#district-map path:hover, #district-map path:focus { stroke: var(--accent); }
+@media(max-width:1200px) { .sensor-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width:1000px) { .sensor-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:720px) {
+  .workspace { padding: 16px; }
+  .topbar { gap: 14px; margin-bottom: 18px; }
+  h1 { font-size: 22px; }
+  .metric-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .district-kpis strong { font-size: 26px; }
+  .sensor-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sensor-card { padding: 14px; }
+  .sensor-value { font-size: 24px; }
+  .sensor-head { align-items: flex-start; flex-direction: column; }
+  .device-tools label { width: calc(50% - 7px); }
+  .device-tools input, .device-tools select { width: 100%; min-width: 0; }
+  .map-control-panel { padding: 12px; }
+  .map-search { padding: 6px; }
+}
+@media(prefers-reduced-motion:reduce) { button { transition: none; } }
+.brand .brand-mark { display:grid; place-items:center; margin-top:0; color:#173e82; }
+@media(min-width:1201px) { .map-trend-card { width:calc(100% - 600px); } .map-legend { width:240px; right:314px; } }
+@media(min-width:721px) and (max-width:1200px) {
+  .map-trend-card { left:18px; width:calc(100% - 274px); bottom:24px; }
+  .map-average-card { left:auto; right:18px; width:220px; }
+  .map-legend { left:auto; right:18px; bottom:196px; width:240px; }
+}
+@media(max-width:720px) {
+  .map-control-panel { top:80px; }
+  .search-message { top:76px; }
+  .map-legend { right:12px; left:auto; bottom:24px; width:auto; max-width:calc(100% - 24px); }
+}
+
+/* Readability hierarchy: page > section > value > body > supporting text. */
+:root {
+  --ink: #152849;
+  --muted: #4f6380;
+  --page: #f4f8ff;
+  --shadow: 0 2px 4px rgba(23,49,91,.025), 0 8px 24px rgba(23,49,91,.055);
+  --float-shadow: 0 3px 8px rgba(23,49,91,.06), 0 12px 32px rgba(23,49,91,.12);
+}
+body { font-size:15px; line-height:1.5; }
+.workspace { padding:24px 28px 36px; }
+.topbar { min-height:100px; margin-bottom:20px; gap:24px; }
+h1 { font-size:32px; font-weight:750; line-height:1.2; letter-spacing:-1px; }
+#view-subtitle { font-size:15px; line-height:1.6; margin-top:8px; }
+.brand strong { font-size:15px; font-weight:700; }
+.brand div>span { font-size:11px; }
+.nav-item { min-height:48px; font-size:14px; font-weight:500; }
+.nav-item.active { font-weight:650; background:#629dff31; border-color:#81adf449; box-shadow:inset 3px 0 0 #8ab8ff; }
+.sidebar-footer { font-size:12px; }
+.metric-strip div { padding:12px 18px; background:#fff; box-shadow:0 2px 6px #1c386705; }
+.metric-strip span { font-size:25px; font-weight:700; line-height:1.25; }
+.metric-strip small { font-size:12px; }
+.toolbar { padding:18px 20px; }
+.toolbar label, .district-filters label { font-size:13px; font-weight:600; color:var(--muted); gap:8px; }
+input[type="date"], input[type="datetime-local"], input[type="search"], select,
+.map-control-panel select, .map-control-panel input[type="date"], .map-search input {
+  font-size:14px; min-height:40px; line-height:1.4; padding:8px 10px;
+}
+.toolbar button, .device-table button, .map-match-action, .search-action { font-size:14px; font-weight:600; min-height:40px; }
+.toolbar button, .device-table button { padding:9px 14px; }
+.district-filters { gap:16px; }
+.district-filters select, .district-filters input { min-height:40px; }
+#district-status { font-size:13px; color:var(--muted); padding:16px 2px; }
+.district-kpis { gap:18px; margin-bottom:24px; }
+.district-kpis article { position:relative; padding:24px; gap:12px; border-color:#dce6f6; border-top:3px solid #c4d8fb; }
+.district-kpis article:last-child { border-top-color:var(--accent); background:linear-gradient(135deg,#fff,#edf4ff); }
+.district-kpis article>span { font-size:12px; letter-spacing:.6px; font-weight:650; color:#415a7e; }
+.district-kpis strong { font-size:44px; line-height:1.15; font-weight:700; letter-spacing:-1.4px; }
+.district-kpis strong small { font-size:16px; font-weight:500; }
+.district-kpis article>small { font-size:13px; color:var(--muted); }
+.district-chart-grid { gap:22px; }
+.district-panel { padding:24px; border-color:#dce6f5; }
+.district-panel-heading { margin-bottom:22px; align-items:flex-start; }
+.eyebrow { font-size:11px; font-weight:650; letter-spacing:1.1px; color:#4a6387; }
+.district-panel-heading h2 { font-size:21px; font-weight:700; line-height:1.35; margin-top:6px; color:var(--ink); }
+.district-panel-heading>span { font-size:13px; color:var(--muted); }
+.chart-caption { font-size:13px; line-height:1.7; color:var(--muted); margin-top:10px; }
+.district-color-key { font-size:12px; gap:9px; padding:14px 0; }
+#district-ranking { max-height:430px; }
+.district-bar-row { grid-template-columns:150px minmax(25px,1fr) 60px; gap:12px; font-size:13px; padding:8px 6px; min-height:36px; border-radius:6px; }
+.district-bar-row>span { line-height:1.35; }
+.district-bar-row>i { height:12px; }
+.district-bar-row strong { font-size:14px; font-weight:650; color:var(--ink); font-variant-numeric:tabular-nums; }
+#district-trend svg text { font:12px 'Segoe UI',sans-serif; fill:#4f6380; }
+.district-empty { font-size:15px; }
+.district-section-title { margin:36px 0 20px; }
+.district-section-title > div { padding-top: 16.5px; }
+.district-section-title h2, .device-detail-title { font-size:24px; font-weight:700; line-height:1.3; letter-spacing:-.6px; }
+.district-section-title>span { font-size:13px; color:var(--muted); }
+.district-metric-cards { gap:18px; margin-bottom:28px; }
+.district-metric-card { padding:22px; gap:10px; border-color:#dce6f5; }
+.district-metric-card.is-active { padding:21px; background:#edf4ff; border-color:var(--accent); box-shadow:0 0 0 3px #175bd60c,0 10px 26px #1c38670b; }
+.district-metric-card:hover { box-shadow:0 4px 10px #1c386706,0 12px 26px #1c386712; }
+.metric-group { font-size:11px; color:#4f668a; font-weight:600; letter-spacing:.7px; }
+.district-metric-card h3 { font-size:17px; font-weight:650; line-height:1.35; }
+.district-metric-card h3 small { font-size:12px; color:var(--muted); }
+.district-metric-card>strong { font-size:36px; font-weight:700; line-height:1.2; letter-spacing:-.8px; font-variant-numeric:tabular-nums; }
+.metric-mini-chart svg { height:44px; }
+.metric-range { font-size:12px; color:var(--muted); }
+.district-metric-card>small { font-size:12px; color:var(--muted); }
+.spark-empty { font-size:13px; }
+.district-matrix th { font-size:12px; color:#40587c; padding:10px 6px; }
+.district-matrix th small { font-size:11px; color:var(--muted); }
+.district-matrix td { font-size:12px; padding:12px 8px; min-width:78px; font-variant-numeric:tabular-nums; }
+.district-matrix th:first-child { min-width:170px; }
+.district-source { font-size:12px; color:var(--muted); margin-top:22px; }
+.device-summary { gap:18px; margin:22px 0; }
+.device-summary div { padding:22px; gap:10px; border-top:3px solid #c4d8fb; }
+.device-summary strong { font-size:40px; font-weight:700; line-height:1.2; }
+.device-summary span { font-size:14px; color:var(--muted); font-weight:500; }
+.device-table thead th { font-size:12px; font-weight:650; letter-spacing:.2px; padding:14px 12px; }
+.device-table td { font-size:14px; padding:18px 12px; }
+.device-table td>strong { font-size:14px; font-weight:650; }
+.device-table small { font-size:12px; color:var(--muted); }
+.device-selected { box-shadow:inset 3px 0 0 var(--accent); }
+.device-detail-title { margin:32px 0 10px; }
+.device-help { font-size:14px; color:var(--muted); margin-bottom:22px; }
+#device-sync-note { font-size:13px; padding-bottom:8px; }
+.sensor-grid { gap:18px; }
+.sensor-card { padding:22px; box-shadow:var(--shadow); }
+.sensor-head h2 { font-size:17px; font-weight:650; }
+.sensor-head>span { font-size:12px; }
+.sensor-value { font-size:36px; font-weight:700; line-height:1.25; margin-top:20px; }
+.sensor-value small { font-size:13px; font-weight:500; }
+.sensor-meta { font-size:13px; gap:7px; line-height:1.65; overflow-wrap:anywhere; }
+.status-pill { font-size:12px; font-weight:600; padding:5px 10px; }
+.map-control-panel { gap:12px; padding:16px; max-height:calc(100% - 290px); }
+.map-control-panel label { font-size:13px; font-weight:600; color:var(--muted); }
+.map-control-panel .toggle-label { font-size:14px; }
+.map-search { grid-template-columns:minmax(0,1fr) 88px; }
+.map-average-card h2 { font-size:13px; font-weight:600; }
+.map-average-card strong { font-size:44px; font-weight:700; line-height:1.1; }
+.map-average-card>span { font-size:13px; }
+.map-average-card small { font-size:12px; }
+.time-tabs button { min-height:32px; font-size:13px; padding:0 14px; }
+.trend-scope { font-size:12px; height:20px; color:var(--muted); font-weight:500; }
+#map-trend-chart { height:calc(100% - 20px); }
+.map-legend { font-size:12px; line-height:1.3; gap:8px; }
+.map-legend small { font-size:11px; }
+.map-status { font-size:12px; }
+.search-message { font-size:14px; }
+.place-result { padding:14px 10px; font-size:14px; }
+.place-result small { font-size:13px; }
+.settings-heading h2 { font-size:24px; font-weight:700; }
+.map-settings h3 { font-size:17px; }
+.map-settings label, .map-settings p { font-size:14px; }
+.range-label span,.control-note { font-size:13px; }
+@media(min-width:1201px) {
+  .map-legend { width:275px; right:314px; }
+  .map-trend-card { width:calc(100% - 645px); }
+}
+@media(min-width:721px) and (max-width:1200px) {
+  .map-legend { width:275px; bottom:210px; }
+  .sensor-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:1250px) { .district-bar-row { grid-template-columns:135px minmax(25px,1fr) 55px; gap:8px; } }
+@media(max-width:1000px) { .district-metric-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:720px) {
+  .workspace { padding:18px 16px 28px; }
+  .topbar { min-height:0; margin-bottom:24px; gap:18px; }
+  h1 { font-size:28px; }
+  #view-subtitle { font-size:14px; }
+  .metric-strip span { font-size:23px; }
+  .toolbar { padding:16px; }
+  .district-kpis { gap:12px; }
+  .district-kpis article,.device-summary div { padding:18px; }
+  .district-kpis strong,.device-summary strong { font-size:34px; }
+  .district-kpis article>span { font-size:11px; }
+  .district-panel { padding:18px; }
+  .district-panel-heading { gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .district-panel-heading h2 { font-size:20px; }
+  .district-metric-card { padding:18px; }
+  .district-metric-card.is-active { padding:17px; }
+  .district-metric-card>strong { font-size:32px; }
+  .sensor-grid { grid-template-columns:1fr; }
+  .sensor-card { padding:22px; }
+  .sensor-head { flex-direction:row; align-items:center; }
+  .sensor-value { font-size:36px; }
+  .district-metric-cards { grid-template-columns:1fr; }
+  .map-control-panel { padding:14px; }
+  .map-search { left:40px; right:64px; grid-template-columns:minmax(0,1fr) 68px; }
+  .map-search input { font-size:13px; }
+  .map-legend { width:auto; max-width:calc(100% - 24px); font-size:11px; }
+}
+/* Geographic dashboard panel: keep labels and controls visible above the data. */
+.district-map-shell { position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#eaf2ff; }
+#district-map { display:block; position:relative; height:420px; min-height:0; border-radius:0; background:#eaf2ff; }
+#district-map .maplibregl-canvas { outline:none; }
+#district-map .maplibregl-ctrl-top-right { top:10px; right:10px; }
+#district-map .maplibregl-ctrl-group { border:1px solid #d4e1f6; border-radius:8px; box-shadow:0 3px 12px #1c386712; }
+#district-map .maplibregl-ctrl-logo, #district-map .maplibregl-ctrl-attrib { opacity:1; }
+#district-map .maplibregl-ctrl-attrib { font-size:10px; }
+#district-map-overview { position:absolute; top:12px; left:12px; z-index:2; padding:8px 12px; background:#ffffffed; color:var(--accent); border:1px solid #cadbf5; border-radius:7px; box-shadow:0 2px 8px #1c386712; font:600 12px 'Segoe UI',sans-serif; cursor:pointer; }
+#district-map-overview:hover { background:var(--accent-soft); }
+#district-map-message { position:absolute; left:12px; right:12px; bottom:32px; z-index:2; font-size:12px; color:var(--muted); background:#fffffff0; border-radius:5px; padding:6px 9px; pointer-events:none; }
+#district-map-message:empty { display:none; }
+.district-map-tooltip { display:grid; gap:5px; color:var(--ink); font:13px 'Segoe UI',sans-serif; padding:4px; }
+.district-map-tooltip strong { font-size:14px; font-weight:700; }
+.district-map-tooltip small { color:var(--muted); font-size:11px; }
+.district-hover-popup .maplibregl-popup-content { border:1px solid var(--line); border-radius:9px; box-shadow:var(--float-shadow); }
+@media(max-width:720px) { #district-map { height:350px; } #district-map-overview { font-size:11px; padding:7px 9px; } }
+
+/* Road map key: line samples mirror the map, with values aligned for scanning. */
+.map-legend { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 5px; padding: 11px 13px; }
+.road-key-title, .road-key-row, .road-key-footer { display: flex; align-items: center; gap: 7px; }
+.road-key-title { justify-content: space-between; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+.road-key-title strong { font-size: 13px; }
+.map-legend .road-key-row { display: grid; grid-template-columns: 17px minmax(0,1fr) auto; gap: 7px; }
+.road-key-row b, .road-key-ticks b { font-weight: 500; }
+.map-legend .road-key-row i, .map-legend .road-key-footer i { width: 17px; height: 4px; border-radius: 4px; flex: 0 0 17px; }
+.map-legend .road-key-row small { font-variant-numeric: tabular-nums; }
+.road-key-footer { font-size: 10px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 3px; padding-top: 6px; }
+.road-key-footer i { background: #73888e; opacity: .55; }
+.road-key-gradient { height: 7px; border-radius: 4px; }
+.road-key-ticks { display: flex; justify-content: space-between; font-size: 11px; font-variant-numeric: tabular-nums; }
+@media (max-width:720px) { .map-legend { width: min(238px, calc(100% - 24px)); } }
+@media (max-width:720px) { .map-average-card { display: none; } }
+
+/* Keep the map's two reading cards aligned as one corner group. */
+.map-reading-stack {
+  position: absolute; right: 18px; bottom: 24px; z-index: 3;
+  display: grid; gap: 8px; width: min(275px, calc(100% - 36px));
+}
+.map-reading-stack > .map-average-card, .map-reading-stack > .map-legend {
+  position: static; inset: auto; width: 100%; max-width: none; height: auto; min-height: 0;
+}
+.map-reading-stack > .map-average-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center; gap: 8px; padding: 10px 12px;
+}
+.map-average-caption h2 { text-align: left; line-height: 1.25; }
+.map-average-caption span { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.map-reading-stack .map-average-card strong { font-size: 25px; line-height: 1; font-variant-numeric: tabular-nums; }
+.map-reading-stack .map-average-card small { font-size: 10px; white-space: nowrap; }
+@media (min-width: 721px) { .map-trend-card { width: min(760px, calc(100% - 325px)); } }
+@media (max-width: 720px) {
+  .map-reading-stack { right: 12px; width: min(238px, calc(100% - 24px)); }
+  .map-reading-stack .map-average-card strong { font-size: 21px; }
+  .map-reading-stack > .map-legend { max-height: 30dvh; overflow-y: auto; }
+}
+
+.map-reading-stack > .map-average-card { grid-template-rows: auto; }
+.map-reading-stack .map-average-card small { grid-column: 3; grid-row: 1; min-width: 0; padding: 4px 6px; }
+
+.map-legend .road-key-footer i {
+  height: 5px; background: #e9eeed; border: 1px solid #8c9ba0; opacity: 1;
+}
+
+.metric-mini-bar { fill: #6196ed; }
+.district-metric-card.is-active .metric-mini-bar { fill: var(--accent); }
+.metric-mini-chart .metric-mini-bar:hover { fill: #173d84; }
+
+.map-settings label.official-roads-option { display: flex; align-items: center; gap: 8px; }
+.official-roads-option input { flex: 0 0 auto; margin: 0; }
+.map-control-panel #road-level-field[hidden] { display: none; }
+
+#road-area-overlay { position:absolute; inset:0; z-index:2; cursor:crosshair; touch-action:none; }
+#road-area-box { position:absolute; pointer-events:none; border:2px solid var(--accent); background:#175bd622; }
+.road-area-control button { display: grid; place-items: center; color: var(--ink); }
+.road-area-control button[aria-pressed="true"] { background: var(--accent); color: white; }
+.map-trend-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; }
+#road-area-clear { border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; }
+#road-area-clear:hover { text-decoration: underline; }
+
+#district-status:empty { display: none; }
+
+/* Compact map sidebar handle, docked to the viewport edge. */
+.map-active.sidebar-collapsed .sidebar-toggle {
+  top: 18px; left: 0; width: 22px; height: 36px;
+  border: 1px solid var(--line); border-left: 0;
+  border-radius: 0 8px 8px 0; background: white;
+}
+.map-active.sidebar-collapsed .sidebar-toggle:is(:hover, :focus-visible) {
+  background: var(--accent-soft);
+}
+.map-active.sidebar-collapsed .sidebar-toggle span {
+  width: 7px; height: 7px; border: solid var(--accent);
+  border-width: 2px 2px 0 0; transform: translateX(-1px) rotate(45deg);
+  filter: none;
+}
+@media (min-width: 721px) {
+  .map-control-panel { top: 18px; }
+  .sidebar-collapsed .map-control-panel { left: 32px; }
+}
+

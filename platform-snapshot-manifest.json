@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-11-24T15:43:04.781Z",
+  "dataUpdatedAt": "2026-11-24T13:32:52.591Z",
+  "revision": 3,
+  "records": 39211,
+  "sources": 45,
+  "devices": 11,
+  "matchedRoads": 2032,
+  "matchingCacheReused": true,
+  "syntheticRecords": 31542,
+  "otherRecords": 7669,
+  "compressedBytes": 4544841,
+  "uncompressedBytes": 29629948,
+  "sha256": "f7729265f24aa40d6bdc7fabbb71338238bab17a9cf487cab813718b38a152b0",
+  "readOnly": true,
+  "statusAsOf": "2026-11-24T15:43:04.781Z",
+  "projectAnalysisIncluded": false,
+  "note": "Source-file basenames and device IDs are preserved; device free-text messages and ingestion keys are excluded."
+}

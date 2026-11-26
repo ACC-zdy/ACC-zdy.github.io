@@ -1,0 +1,19 @@
+{
+  "stored_concentration_unit": "ug/m3",
+  "display_units": {
+    "pm25": "ug/m3",
+    "pm10": "ug/m3",
+    "co": "ppb",
+    "no2": "ppb",
+    "o3": "ppb"
+  },
+  "ugm3_per_ppb": {
+    "co": 1.1650094987078288,
+    "no2": 1.9134827970197539,
+    "o3": 1.9963641301129984
+  },
+  "reference_temperature_K": 293,
+  "reference_pressure_Pa": 101325,
+  "source": "Existing validated work/analysis/preparation_metadata.json",
+  "original_road_map_units_changed": false
+}

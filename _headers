@@ -1,0 +1,4 @@
+/citywide/data/*.json.gz
+  Content-Type: application/octet-stream
+/platform-snapshot.json.gz
+  Content-Type: application/octet-stream

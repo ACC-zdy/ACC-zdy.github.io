@@ -1,0 +1,17 @@
+pollutant,scheme,baseline,model,metric,gain_positive_is_better,ci025,ci975,unit,clusters,replicates
+pm10,date,fixed_background,mobile_assisted,within_hour_R2_gain,0.27019279885537306,0.04623227580090188,0.3338926637480934,date,22,3000
+pm10,date,fixed_background,mobile_assisted,within_hour_RMSE_gain,2.243913731756219,0.20547195100518356,4.272851539098112,date,22,3000
+pm10,date,fixed_background,mobile_assisted,within_hour_MAE_gain,0.9226792060527544,0.17158796558084882,2.125570981452358,date,22,3000
+pm10,date,fixed_background,mobile_assisted,total_RMSE_gain,5.718643683071912,1.8718861517632086,9.320775496921982,date,22,3000
+pm10,spatial,fixed_background,mobile_assisted,within_hour_R2_gain,0.008245074487277746,-0.016202749852446786,0.03193265373001203,spatial_block,68,3000
+pm10,spatial,fixed_background,mobile_assisted,within_hour_RMSE_gain,0.055222151771344485,-0.10204995157541487,0.2137576228447825,spatial_block,68,3000
+pm10,spatial,fixed_background,mobile_assisted,within_hour_MAE_gain,-0.010590925358726994,-0.09088979934695823,0.07913685644321623,spatial_block,68,3000
+pm10,spatial,fixed_background,mobile_assisted,total_RMSE_gain,0.6759752518838873,0.3270282659235734,1.1984446687516381,spatial_block,68,3000
+pm25,date,fixed_background,mobile_assisted,within_hour_R2_gain,0.37587623221105676,0.06769414439530208,0.42855797369590926,date,22,3000
+pm25,date,fixed_background,mobile_assisted,within_hour_RMSE_gain,2.3431288974164692,0.15987678859437207,4.287752766609459,date,22,3000
+pm25,date,fixed_background,mobile_assisted,within_hour_MAE_gain,0.8378679905686219,0.138888214618889,2.0338480316965755,date,22,3000
+pm25,date,fixed_background,mobile_assisted,total_RMSE_gain,4.5636963049714385,1.6338297598268772,7.131703487510843,date,22,3000
+pm25,spatial,fixed_background,mobile_assisted,within_hour_R2_gain,0.015830692563480887,-0.02547539522094844,0.05321982697726863,spatial_block,68,3000
+pm25,spatial,fixed_background,mobile_assisted,within_hour_RMSE_gain,0.07094798470942365,-0.10473127146411003,0.24130563902281774,spatial_block,68,3000
+pm25,spatial,fixed_background,mobile_assisted,within_hour_MAE_gain,-0.0028516205128417895,-0.06822792524374177,0.0687390813757502,spatial_block,68,3000
+pm25,spatial,fixed_background,mobile_assisted,total_RMSE_gain,0.7387928159529675,0.36356068735787145,1.29900337672095,spatial_block,68,3000
