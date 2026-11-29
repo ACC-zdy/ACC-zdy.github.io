@@ -1,6 +1,6 @@
 {
-  "version": "citywide-pm-supported-fusion-v3",
-  "fingerprint": "6d05737f03f583ab012401f1c754b24f6a4f344e75a620f913384d560b3de83e",
+  "version": "citywide-b2-2-v7-unified",
+  "fingerprint": "951a483d15e72a38cb7cea0215691c0ecc5d49af93d3d25abbff8808d6b72d3b",
   "surfaceLinks": 36336,
   "undergroundLinks": 198,
   "minDetectorTrainingAADT": 1838.3031974361918,
@@ -496,35 +496,35 @@
     "pm25": {
       "range": [
         0,
-        70
+        75
       ],
       "differenceRange": 2
     },
     "pm10": {
       "range": [
         0,
-        85
+        95
       ],
       "differenceRange": 2
     },
     "no2": {
       "range": [
         0,
-        190
+        180
       ],
       "differenceRange": 18
     },
     "o3": {
       "range": [
         0,
-        70
+        135
       ],
       "differenceRange": 3
     },
     "co": {
       "range": [
         0,
-        990
+        1000
       ],
       "differenceRange": 16
     },
@@ -543,7 +543,7 @@
       "differenceRange": 1
     }
   },
-  "validationNote": "The PM road-pattern update improves same-hour contrasts in date and spatial holdouts. The separate mobile-fusion option uses other-road observations from the selected hour, with support shown per road. NO\u2082, O\u2083 and CO use report v6 unless the traffic trial is selected.",
+  "validationNote": "v7 unified update upgrades PM2.5, PM10, NO2 and O3 using general-station EPD backgrounds (zero roadside leakage) with All-16 affine (PM), ambient general affine (O3), and kerbside affine (NO2) calibration. For CO, where HK ambient variation (SD 0.20 ppm) lies below mobile sensor drift, v7 provides a general-station 12 km IDW reference field (roadside EPD RMSE 184 ug/m3 vs v6 265 ug/m3), while de-drifted mobile CO is kept for relative plume screening.",
   "sources": [
     "Transport Department official road network",
     "ATC2024 releasedFeb2026",
@@ -558,12 +558,18 @@
   "buildStatus": "complete",
   "pmSpatialValidation": {
     "pm25": {
-      "revised": 0.3548819893058904,
-      "background": 0.0903687404121218
+      "revised": 0.3730523632788196,
+      "background": 0.1315993430770108
     },
     "pm10": {
-      "revised": 0.2404579998733983,
-      "background": 0.1450582004228687
+      "revised": 0.2646520325673924,
+      "background": 0.1095291479039439
+    },
+    "no2": {
+      "revised": 0.0605856793561286
+    },
+    "o3": {
+      "revised": 0.1294605844359504
     }
   },
   "pmFusion": {
@@ -571,9 +577,9 @@
       "pm25",
       "pm10"
     ],
-    "validation": "Other-road holdouts across survey dates, with explicit same-hour mobile inputs. Unsupported locations use background-only estimates.",
+    "validation": "Other-road holdouts across survey dates using the v7 power-law general-EPD base and explicit same-hour mobile inputs. Unsupported roads revert to v7 power-law background.",
     "supportDistanceM": 1500,
-    "referenceAdjustment": "Existing government-neighborhood positive affine adjustment; not a new co-location calibration."
+    "referenceAdjustment": "All-16 EPD linear positive affine (114 pairs across 22 dates); roadside 3-station continuity reported separately."
   },
   "pmRoadValidation": {
     "co": {
@@ -582,25 +588,72 @@
     },
     "no2": {
       "baseline": 0.11693950420958299,
-      "extended": 0.12372648108533535
+      "extended": 0.12372648108533535,
+      "revised": 0.2180823429446433
     },
     "o3": {
       "baseline": 0.05313756773941636,
-      "extended": 0.052828277274815316
+      "extended": 0.052828277274815316,
+      "revised": 0.1460394612160154
     },
     "pm10": {
       "baseline": -0.05140031032699288,
       "extended": -0.05892862262318421,
-      "fusion": 0.3524298380852217,
-      "background": 0.0822370392298482,
-      "revised": 0.0905898392089467
+      "fusion": 0.3785324245899548,
+      "background": 0.1273574147615397,
+      "revised": 0.1474560983477872
     },
     "pm25": {
       "baseline": -0.14677377809037528,
       "extended": -0.12994681263667296,
-      "fusion": 0.4500708060612536,
-      "background": 0.0741945738501965,
-      "revised": 0.1057265316610887
+      "fusion": 0.4702171848472084,
+      "background": 0.1221314607082498,
+      "revised": 0.1493273281989025
     }
-  }
+  },
+  "v7Validation": {
+    "pm25": {
+      "date_R2": 0.887131802635364,
+      "date_whR2": 0.1493273281989025,
+      "spatial_R2": 0.9202319554369536,
+      "spatial_whR2": 0.3730523632788196,
+      "v6_date_R2": 0.406700040986806,
+      "calibration_type": "All16_AffinePositive"
+    },
+    "pm10": {
+      "date_R2": 0.8741070308271078,
+      "date_whR2": 0.1474560983477872,
+      "spatial_R2": 0.9004050723168303,
+      "spatial_whR2": 0.2646520325673924,
+      "v6_date_R2": 0.4810697315140149,
+      "calibration_type": "All16_AffinePositive"
+    },
+    "no2": {
+      "date_R2": 0.486734759591378,
+      "date_whR2": 0.2180823429446433,
+      "spatial_R2": 0.4265033283179785,
+      "spatial_whR2": 0.0605856793561286,
+      "v6_date_R2": 0.2121991698688965,
+      "calibration_type": "Roadside3_AffinePositive"
+    },
+    "o3": {
+      "date_R2": 0.7934917320977966,
+      "date_whR2": 0.1460394612160154,
+      "spatial_R2": 0.8417446899762716,
+      "spatial_whR2": 0.1294605844359504,
+      "v6_date_R2": 0.6978442929212605,
+      "calibration_type": "Stratified_GeneralAmbient_Affine"
+    },
+    "co": {
+      "mode": "station_background_idw",
+      "rs3_epd_RMSE_ugm3": 184.10083345420514,
+      "rs3_epd_R2": 0.5341521513637064,
+      "all16_epd_RMSE_ugm3": 199.12658381814,
+      "all16_epd_R2": 0.28600060295426555,
+      "full97h_epd_RMSE_ugm3": 193.67077799404007,
+      "full97h_epd_R2": 0.2476740811897432,
+      "calibration_type": "GeneralEPD_12km_IDW_Background"
+    }
+  },
+  "coStatus": "station_background_idw_field"
 }

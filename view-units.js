@@ -9,7 +9,7 @@ window.ViewUnits=Object.freeze({
   for(const metric of Object.keys(this.massPerPpb)){
    const values=raw.pollution[metric];if(!values)continue;
    pollution[metric]={...values};
-   for(const variant of ['baseline','extended','observed'])if(Array.isArray(values[variant]))pollution[metric][variant]=values[variant].map(value=>this.fromStored(metric,value));
+   for(const variant of ['baseline','extended','observed','revised','background','fusion'])if(Array.isArray(values[variant]))pollution[metric][variant]=values[variant].map(value=>this.fromStored(metric,value));
   }
   return {...raw,pollution,storedPollutionUgM3:raw.pollution,displayUnitVersion:1};
  },

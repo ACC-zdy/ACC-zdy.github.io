@@ -1,49 +1,72 @@
-/* Separately validated PM road model and current-hour mobile-assisted fusion. */
+/* Section 2.2 two-stage calibrated road models (PM2.5, PM10, NO2, O3, plus general-station 12 km IDW CO) and optional PM mobile-support fusion. */
 (() => {
- const pm=()=>['pm25','pm10'].includes(S.metric),special=()=>pm()&&['revised','background','fusion'].includes(S.model);
+ const pm=()=>['pm25','pm10'].includes(S.metric);
+ const upgraded=()=>['pm25','pm10','no2','o3','co'].includes(S.metric);
+ const special=()=>(upgraded()&&S.model==='revised')||(pm()&&['background','fusion'].includes(S.model));
  const previous={value:window.value,matches:window.matches,update:window.update,detail:window.detail};
- const labels={revised:'PM road-pattern update',background:'PM station background',fusion:'PM + current-hour mobile support',baseline:'Report v6',extended:'Traffic trial',difference:'Traffic trial minus v6'};
+ const labels={revised:'Two-stage calibrated model',background:'PM power-law station background',fusion:'PM + same-hour mobile support',baseline:'Single-stage RF baseline',extended:'Traffic extension (trial)',difference:'Traffic trial minus RF baseline'};
  let method=null;
  $('filters-toggle').onclick=()=>{const open=document.body.classList.toggle('filters-open');$('filters-toggle').setAttribute('aria-expanded',String(open));};
  const support=i=>pm()?(S.hour.pollution[S.metric].mobile_correction_links?.[i]||0):0;
  const rawInput=i=>special()?S.hour.pollution[S.metric].calibration_raw_inputs?.[S.model]?.[i]:null;
  const flag=i=>special()?S.hour.pollution[S.metric].calibration_ranges?.[S.model]?.[i]:null;
- const flagText=v=>v===-1?'Below reference-comparison range':v===1?'Above reference-comparison range':v===0?'Within reference-comparison range':'Not available';
- const source=i=>['traffic','section'].includes(S.metric)?'':S.roads.elevation[i]<0?'underground_separate':isMobile(i)?'reference_adjusted_mobile':S.model==='fusion'?(support(i)>0?'background_plus_current_hour_mobile':'station_background_only'):S.model==='background'?'station_background':S.model==='revised'?'background_plus_learned_road_component':'road_model';
- function forPoll(p,i){const q=S.hour.pollution[p];if(S.model==='difference')return finite(q.extended[i])&&finite(q.baseline[i])?q.extended[i]-q.baseline[i]:null;if(['revised','background','fusion'].includes(S.model))return q[S.model]?.[i]??q.baseline[i];return q[S.model]?.[i]??q.baseline[i];}
+ const flagText=v=>v===-1?'Below calibration domain':v===1?'Above calibration domain':v===0?'Within calibration domain':'Not available';
+ const source=i=>['traffic','section'].includes(S.metric)?'':S.roads.elevation[i]<0?'underground_separate':S.metric==='co'&&S.model==='revised'?'station_background_idw':isMobile(i)?'reference_adjusted_mobile':S.model==='fusion'?(support(i)>0?'background_plus_current_hour_mobile':'station_background_only'):S.model==='background'?'powerlaw_station_background':S.model==='revised'?'two_stage_road_model':'road_model';
+ function forPoll(p,i){const q=S.hour.pollution[p];if(S.model==='difference')return finite(q.extended[i])&&finite(q.baseline[i])?q.extended[i]-q.baseline[i]:null;if(S.model==='revised')return q.revised?.[i]??q.baseline[i];if(['background','fusion'].includes(S.model))return q[S.model]?.[i]??q.revised?.[i]??q.baseline[i];return q[S.model]?.[i]??q.baseline[i];}
  window.value=function(i){return special()?S.hour.pollution[S.metric][S.model]?.[i]??null:previous.value(i);};
  window.matches=function(i){if(!previous.matches(i))return false;if(S.filter==='mobile-correction')return S.model==='fusion'&&pm()&&!isMobile(i)&&support(i)>0;if(S.filter==='background-only')return S.model==='fusion'&&pm()&&!isMobile(i)&&support(i)===0;return true;};
  window.detail=function(){
   previous.detail();if(S.selected===null||!S.hour)return;
   const i=S.selected,table=document.querySelector('#road-detail .road-values');
-  if(table){table.innerHTML='<thead><tr><th>Measure · unit</th><th>v6</th><th>Selected</th></tr></thead><tbody>'+['no2','pm25','pm10','o3','co'].map(p=>`<tr><td>${C[p]} · ${ViewUnits.unit(p)}</td><td>${fmt(S.hour.pollution[p].baseline[i],1)}</td><td>${fmt(forPoll(p,i),1)}</td></tr>`).join('')+'</tbody>';}
+  if(table){table.innerHTML='<thead><tr><th>Measure · unit</th><th>RF baseline</th><th>Selected</th></tr></thead><tbody>'+['no2','pm25','pm10','o3','co'].map(p=>`<tr><td>${C[p]} · ${ViewUnits.unit(p)}</td><td>${fmt(S.hour.pollution[p].baseline[i],1)}</td><td>${fmt(forPoll(p,i),1)}</td></tr>`).join('')+'</tbody>';}
   if(!special()||S.roads.elevation[i]<0)return;
   const el=document.createElement('section');el.className='calibration-applicability';
-  const supportLabel=isMobile(i)?'Direct mobile observation, adjusted to the government reference.':S.model==='fusion'?support(i)>0?`Nearby mobile correction: ${support(i)} source road links within 1.5 km.`:'Station-background estimate; no nearby mobile correction.':S.model==='revised'?'Public background and learned road-environment component.':'Station-background estimate.';
-  const fit=method?.model?.[S.metric]?.affine;
-  el.innerHTML=`<strong>${escapeHTML(labels[S.model])}</strong><p>${escapeHTML(supportLabel)}</p><p>${escapeHTML(flagText(flag(i)))}${fit?` (${fmt(fit.reference_fit_raw_min,2)}–${fmt(fit.reference_fit_raw_max,2)} µg/m³ on the raw-input scale)`:''}. Raw input: ${fmt(rawInput(i),2)} µg/m³.</p>`;
+  const mMeta=method?.model?.[S.metric];
+  const fit=mMeta?.affine;
+  if(S.metric==='co'){
+   el.innerHTML=`<strong>CO reference field</strong><p>${escapeHTML(mMeta?.calibration_note||'General-station EPD 12 km IDW reference field; de-drifted mobile CO is kept separately for relative plume screening.')}</p>`;
+   $('road-detail').append(el);return;
+  }
+  const supportLabel=isMobile(i)?'Direct mobile observation adjusted with the selected EPD reference calibration.':S.model==='fusion'?support(i)>0?`Nearby mobile correction: ${support(i)} source road links within 1.5 km (power-law station base).`:'Power-law station background; no nearby mobile correction.':S.model==='revised'?(mMeta?.calibration_note||'Two-stage general-station EPD + local road-environment model.'):'Power-law general-station background.';
+  el.innerHTML=`<strong>${escapeHTML(labels[S.model])}</strong><p>${escapeHTML(supportLabel)}</p><p>${escapeHTML(flagText(flag(i)))}${fit?` (${fmt(fit.reference_fit_raw_min,2)}-${fmt(fit.reference_fit_raw_max,2)} µg/m³ sensor scale; n=${fit.pairs})`:''}. Raw model/sensor input: ${fmt(rawInput(i),2)} µg/m³.</p>`;
   $('road-detail').append(el);
  };
  window.update=function(){
-  const isPM=['pm25','pm10'].includes($('metric').value),select=$('model');
-  for(const option of select.options)if(['revised','background','fusion'].includes(option.value))option.disabled=!isPM;
-  if(!isPM&&['revised','background','fusion'].includes(select.value))select.value='baseline';
+  const mVal=$('metric').value,isPM=['pm25','pm10'].includes(mVal),isUpg=['pm25','pm10','no2','o3','co'].includes(mVal),select=$('model');
+  for(const option of select.options){
+   if(option.value==='revised')option.disabled=!isUpg;
+   if(['background','fusion'].includes(option.value))option.disabled=!isPM;
+  }
+  if(!isUpg&&['revised','background','fusion'].includes(select.value))select.value='baseline';
+  else if(!isPM&&['background','fusion'].includes(select.value))select.value='revised';
   const mobileMode=isPM&&select.value==='fusion';
   for(const option of $('filter').options)if(['mobile-correction','background-only'].includes(option.value))option.disabled=!mobileMode;
   if(!mobileMode&&['mobile-correction','background-only'].includes($('filter').value))$('filter').value='all';
   previous.update();if(!S.hour)return;
   $('mobile-correction-row').hidden=!mobileMode;
   $('correction-count').textContent=fmt(S.visible.filter(i=>!isMobile(i)&&support(i)>0).length,0);
-  $('calibration-summary').hidden=!special()||!S.visible.some(i=>[-1,0,1].includes(flag(i)));
-  if(special()){
-   const outside=S.visible.filter(i=>[-1,1].includes(flag(i))).length;
-   $('calibration-summary').textContent=`${fmt(outside,0)} selected roads use raw inputs outside the reference-comparison range.`;
+  if(S.metric==='co'&&S.model==='revised'){
+   $('calibration-summary').hidden=false;
+   $('calibration-summary').textContent='General-station EPD 12 km IDW CO reference field (de-drifted mobile CO retained separately for relative plume screening).';
+  } else {
+   $('calibration-summary').hidden=!special()||!S.visible.some(i=>[-1,0,1].includes(flag(i)));
+   if(special()){
+    const outside=S.visible.filter(i=>[-1,1].includes(flag(i))).length;
+    $('calibration-summary').textContent=`${fmt(outside,0)} selected roads use raw inputs outside the calibration domain.`;
+   }
   }
-  $('estimate-mode').textContent=['traffic','section'].includes(S.metric)?'Transport estimates · independent of the selected pollution model':S.model==='revised'?'PM road-pattern update · public background and local road environment':S.model==='fusion'?'PM fusion · nearby observations from this survey hour':S.model==='background'?'PM station background · direct observations shown where available':labels[S.model];
+  $('estimate-mode').textContent=['traffic','section'].includes(S.metric)?'Transport estimates · independent of the selected pollution model':S.metric==='co'&&S.model==='revised'?'CO reference field · general-station EPD 12 km IDW':S.model==='revised'?`Two-stage ${C[S.metric]} model · general EPD stations + local road environment`:S.model==='fusion'?'Mobile-assisted PM fusion · power-law base + same-hour nearby mobile support':S.model==='background'?'PM power-law station background · direct observations shown where available':labels[S.model];
+  const v7v=S.manifest.v7Validation?.[S.metric];
   const score=S.manifest.pmRoadValidation?.[S.metric]?.[S.model];
-  if(finite(score)){
+  if(S.model==='revised'&&v7v){
+   if(S.metric==='co'){
+    $('road-pattern-validation').textContent=`Held-out EPD CO RMSE: ${fmt(v7v.rs3_epd_RMSE_ugm3,0)} µg/m³ roadside (R² ${fmt(v7v.rs3_epd_R2,2)}) · ${fmt(v7v.all16_epd_RMSE_ugm3,0)} µg/m³ all-station LSO (R² ${fmt(v7v.all16_epd_R2,2)}).`;
+   } else {
+    $('road-pattern-validation').textContent=`Held-out dates R² ${fmt(v7v.date_R2,2)} (within-hour ${fmt(v7v.date_whR2,2)}) · 3 km spatial blocks R² ${fmt(v7v.spatial_R2,2)} (within-hour ${fmt(v7v.spatial_whR2,2)}).`;
+   }
+  } else if(finite(score)){
    const spatial=S.manifest.pmSpatialValidation?.[S.metric]?.[S.model];
-   $('road-pattern-validation').textContent=S.model==='fusion'?`Other-road holdout test with same-hour mobile support: R² ${fmt(score,2)}.`:finite(spatial)?`Road-pattern R²: held-out dates ${fmt(score,2)} · held-out regions ${fmt(spatial,2)}.`:`Road-pattern test across held-out dates: R² ${fmt(score,2)}.`;
+   $('road-pattern-validation').textContent=S.model==='fusion'?`Other-road holdout with same-hour mobile support: within-hour R² ${fmt(score,2)}.`:finite(spatial)?`Within-hour R²: held-out dates ${fmt(score,2)} · held-out regions ${fmt(spatial,2)}.`:`Within-hour road-pattern test across held-out dates: R² ${fmt(score,2)}.`;
   }
  };
  for(const id of ['metric','model','filter'])$(id).onchange=()=>window.update();
